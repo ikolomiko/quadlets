@@ -23,6 +23,7 @@ help:
 
 
 FOLDERS := \
+	bentopdf \
 	headscale \
 	headplane \
 	ikooskar-cloudauth \
