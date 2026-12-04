@@ -12,6 +12,7 @@ ExecStartPre=/bin/mkdir -p %D/headscale/run
 WantedBy=default.target
 
 [Container]
+AutoUpdate=registry
 ContainerName=headscale
 Exec=serve
 PublishPort=0.0.0.0:6001:6001

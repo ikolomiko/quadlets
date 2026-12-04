@@ -12,6 +12,7 @@ ExecStartPre=/bin/mkdir -p %D/headplane/data
 WantedBy=default.target
 
 [Container]
+AutoUpdate=registry
 ContainerName=headplane
 PublishPort=0.0.0.0:6010:6010
 Image=ghcr.io/tale/headplane:latest
