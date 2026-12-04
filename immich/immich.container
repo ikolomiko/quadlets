@@ -7,9 +7,10 @@ Pod=immich.pod
 ContainerName=immich
 EnvironmentFile=immich.env
 Secret=immich-db-password,type=env,target=DB_PASSWORD
-Image=ghcr.io/immich-app/immich-server:v3.1.0
+Image=ghcr.io/immich-app/immich-server:v3.4.1
 Volume=/etc/localtime:/etc/localtime:ro
 Volume=/srv/immich/data:/data
+Volume=/srv/nextcloud/data:/nextcloud_data:ro
 
 HealthCmd=["/bin/bash", "immich-healthcheck"]
 HealthStartPeriod=3m
@@ -25,4 +26,4 @@ WantedBy=default.target
 [Service]
 Restart=on-failure
 RestartSec=5
-ExecStartPre=/bin/mkdir -p /srv/immich/data
+ExecStartPre=sleep 30
